@@ -2,42 +2,277 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ゆわの魔法図書館｜入口</title>
-<meta http-equiv="refresh" content="2; url=https://line.me/ti/g2/JLE5DC_IjliePPb9tKLrPhVyAReacddikiOvPw">
+<meta name="description" content="物語が読めるLINEオープンチャット「ゆわの魔法図書館」。参加は無料、ニックネームで大丈夫です。">
+<meta property="og:title" content="ゆわの魔法図書館">
+<meta property="og:description" content="物語が読めるLINEオープンチャットです。12月24日、図書館限定で長編クリスマスファンタジー『聖夜の奇跡』を上映します。">
+<meta name="theme-color" content="#0b1230">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --gold:#f3d58a; --gold2:#c9a052; --ink:#0b1230; --text:#efe6d0; --soft:#b9c0d8;
+  }
+  html,body{background:var(--ink);}
   body{
-    background:linear-gradient(180deg,#101d3f 0%,#1b2f5e 55%,#274069 100%);
-    color:#f5ecd7;
+    color:var(--text);
     font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;
-    min-height:100vh; display:flex; align-items:center; justify-content:center;
-    padding:32px 20px; text-align:center;
+    min-height:100vh; overflow-x:hidden; text-align:center;
+    background:
+      radial-gradient(ellipse 120% 60% at 50% 0%, #2a2f6b 0%, transparent 60%),
+      radial-gradient(ellipse 90% 50% at 80% 30%, rgba(120,80,170,.35) 0%, transparent 60%),
+      linear-gradient(180deg,#0b1230 0%,#121a45 45%,#1a1f4a 75%,#0d1230 100%);
+    background-attachment:fixed;
   }
-  main{max-width:420px;}
-  .moon{font-size:44px;margin-bottom:14px;}
-  h1{font-size:27px;font-weight:600;letter-spacing:.14em;margin-bottom:14px;color:#ffe9a8;}
-  p{font-size:15.5px;line-height:2.0;color:#e8e0cd;margin-bottom:26px;}
-  a.btn{
-    display:inline-block; background:#06c755; color:#fff; text-decoration:none;
-    font-family:"Hiragino Kaku Gothic ProN",sans-serif; font-weight:700; font-size:17px;
-    padding:16px 34px; border-radius:999px; box-shadow:0 6px 20px rgba(0,0,0,.35);
-    letter-spacing:.06em;
+
+  /* 星空 */
+  #sky{position:fixed;inset:0;pointer-events:none;z-index:0;}
+  .star{position:absolute;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite;}
+  @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+  .shoot{position:absolute;width:120px;height:2px;
+    background:linear-gradient(90deg,rgba(255,255,255,.9),transparent);
+    transform:rotate(-25deg);opacity:0;animation:shoot 9s linear infinite;}
+  @keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-25deg)}2%{opacity:1}8%{opacity:0;transform:translate(-260px,120px) rotate(-25deg)}100%{opacity:0}}
+
+  main{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:44px 20px 60px;}
+
+  /* ヒーロー */
+  .moon{
+    width:76px;height:76px;margin:0 auto 18px;border-radius:50%;
+    background:transparent;box-shadow:22px -8px 0 0 #f6dd96;
+    transform:translateX(-11px);
+    filter:drop-shadow(0 0 14px rgba(246,221,150,.65)) drop-shadow(0 0 36px rgba(246,221,150,.3));
+    animation:float 6s ease-in-out infinite;
   }
-  .note{margin-top:22px;font-size:12.5px;color:#b9c2d9;line-height:1.9;}
+  @keyframes float{0%,100%{transform:translate(-11px,0)}50%{transform:translate(-11px,-6px)}}
+  .pre{font-size:12.5px;letter-spacing:.35em;color:var(--gold2);margin-bottom:10px;}
+  h1{
+    font-size:31px;font-weight:600;letter-spacing:.12em;line-height:1.4;
+    background:linear-gradient(180deg,#fff4cf 0%,#f3d58a 55%,#c9a052 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 10px rgba(243,213,138,.35));
+    margin-bottom:14px;
+  }
+  .lead{font-size:16px;line-height:1.9;margin-bottom:26px;}
+  .lead b{color:var(--gold);font-weight:600;}
+
+  /* ボタン */
+  .btn{
+    display:block;width:100%;max-width:340px;margin:0 auto;
+    padding:19px 20px;border-radius:999px;text-decoration:none;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    font-weight:700;font-size:19px;letter-spacing:.12em;color:#2a1c05;
+    background:linear-gradient(180deg,#fff1c2 0%,#f3d58a 45%,#d4a84f 100%);
+    box-shadow:0 0 0 2px rgba(255,241,194,.35),0 8px 26px rgba(243,213,138,.35),inset 0 1px 0 #fff;
+    position:relative;overflow:hidden;animation:pulse 2.6s ease-in-out infinite;
+  }
+  .btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
+    transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite;}
+  @keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+  .btn small{display:block;font-size:11.5px;font-weight:500;letter-spacing:.05em;margin-top:3px;color:#5a4214;}
+  .free{margin-top:14px;font-size:13.5px;color:var(--soft);line-height:1.9;}
+  .free span{color:var(--gold);}
+
+  /* 仕切り */
+  .divider{margin:42px auto 30px;color:var(--gold2);letter-spacing:.6em;font-size:13px;opacity:.8;}
+
+  /* クリスマス告知 */
+  .xmas{
+    position:relative;padding:28px 22px 26px;border-radius:20px;
+    background:linear-gradient(160deg,rgba(80,20,40,.55),rgba(20,40,60,.55));
+    border:1px solid rgba(243,213,138,.55);
+    box-shadow:0 0 30px rgba(243,213,138,.18),inset 0 0 30px rgba(243,213,138,.08);
+    overflow:hidden;
+  }
+  .xmas::before,.xmas::after{content:"✦";position:absolute;color:var(--gold);font-size:14px;}
+  .xmas::before{top:12px;left:14px;} .xmas::after{bottom:12px;right:14px;}
+  .badge{
+    display:inline-block;padding:5px 14px;border-radius:999px;font-size:12px;letter-spacing:.15em;
+    background:#a8263b;color:#fff3d6;margin-bottom:14px;
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-weight:700;
+  }
+  .date{font-size:40px;color:var(--gold);letter-spacing:.06em;line-height:1;margin-bottom:6px;
+    text-shadow:0 0 18px rgba(243,213,138,.5);}
+  .date small{font-size:16px;margin-left:4px;}
+  .xmas .kind{font-size:13.5px;color:#e9d9b5;margin:10px 0 6px;letter-spacing:.08em;}
+  .xmas .title{font-size:27px;color:#fff6df;letter-spacing:.1em;margin-bottom:12px;
+    text-shadow:0 0 14px rgba(255,240,200,.45);}
+  .xmas p{font-size:14.5px;line-height:1.9;}
+  .count{margin-top:14px;font-size:14px;color:var(--gold);letter-spacing:.06em;}
+  .count b{font-size:24px;margin:0 3px;}
+  .snow{position:absolute;top:-10px;color:#fff;opacity:.8;animation:fall linear infinite;pointer-events:none;font-size:10px;}
+  @keyframes fall{to{transform:translateY(340px)}}
+
+  /* 本棚 */
+  .shelf-wrap{margin-top:10px;}
+  .shelf-wrap h2{font-size:19px;letter-spacing:.14em;color:var(--gold);margin-bottom:8px;font-weight:600;}
+  .shelf-wrap .sub{font-size:14px;line-height:1.9;margin-bottom:18px;}
+  .case{
+    padding:14px 12px 6px;border-radius:14px;
+    background:linear-gradient(180deg,#3b2414,#2a180c);
+    box-shadow:inset 0 0 0 3px #5a3a1f,inset 0 0 25px rgba(0,0,0,.6),0 10px 30px rgba(0,0,0,.45);
+  }
+  .row{
+    display:flex;align-items:flex-end;justify-content:center;gap:3px;
+    min-height:175px;padding:0 4px;
+    border-bottom:10px solid #6b4423;box-shadow:0 6px 0 -2px #2a180c;
+    margin-bottom:14px;
+  }
+  .book{
+    writing-mode:vertical-rl;text-orientation:upright;
+    width:27px;padding:10px 0;border-radius:3px 3px 1px 1px;
+    font-size:10px;letter-spacing:.04em;line-height:27px;color:#fbf2dc;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    box-shadow:inset -3px 0 0 rgba(0,0,0,.25),inset 2px 0 0 rgba(255,255,255,.12);
+    border-top:3px solid rgba(243,213,138,.6);border-bottom:3px solid rgba(243,213,138,.6);
+  }
+  .book.lean{transform:rotate(6deg);transform-origin:bottom left;margin-left:6px;}
+  .book.limited{
+    background:linear-gradient(180deg,#f8e3a4,#c99a45) !important;color:#3a2606;font-weight:700;
+    box-shadow:0 0 14px rgba(243,213,138,.75),inset -3px 0 0 rgba(0,0,0,.15);
+    animation:glow 2.4s ease-in-out infinite;
+  }
+  @keyframes glow{0%,100%{box-shadow:0 0 8px rgba(243,213,138,.5)}50%{box-shadow:0 0 20px rgba(243,213,138,.95)}}
+  .limited-note{
+    margin-top:16px;padding:14px 16px;border-radius:12px;
+    border:1px dashed rgba(243,213,138,.6);background:rgba(243,213,138,.07);
+    font-size:14.5px;line-height:1.9;
+  }
+  .limited-note b{color:var(--gold);}
+
+  .final{margin-top:44px;}
+  .final p{font-size:15px;line-height:1.9;margin-bottom:18px;}
+  footer{margin-top:40px;font-size:11.5px;color:#8088a6;letter-spacing:.1em;}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;}}
 </style>
 </head>
 <body>
+<div id="sky"></div>
+
 <main>
-  <div class="moon">🌙📚</div>
+  <!-- ① ヒーロー -->
+  <div class="moon"></div>
+  <div class="pre">✦ 桜庭ゆわの ✦</div>
   <h1>ゆわの魔法図書館</h1>
-  <p>物語が1冊ずつ並んでいく、小さな図書館です。<br>
-  まもなく、LINEオープンチャットへご案内します。</p>
-  <a class="btn" href="https://line.me/ti/g2/JLE5DC_IjliePPb9tKLrPhVyAReacddikiOvPw">図書館に入る</a>
-  <div class="note">自動で移動しない場合は、上のボタンを押してください。<br>参加は無料、ニックネームで大丈夫です。</div>
+  <p class="lead"><b>物語が読める</b>LINEオープンチャットです。</p>
+
+  <a class="btn" href="https://line.me/ti/g2/JLE5DC_IjliePPb9tKLrPhVyAReacddikiOvPw" data-goatcounter-click="library-enter-top">
+    図書館に入る
+    <small>LINEオープンチャットが開きます</small>
+  </a>
+  <p class="free"><span>✦</span> 参加は無料、ニックネームで大丈夫です <span>✦</span></p>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- ② 今入る理由 -->
+  <section class="xmas" id="xmas">
+    <div class="badge">図書館限定 上映</div>
+    <div class="date">12.24<small>（木）</small></div>
+    <div class="kind">長編クリスマスファンタジー</div>
+    <div class="title">『聖夜の奇跡』</div>
+    <p>12月24日、図書館に来てくれた方だけに<br>上映します。</p>
+    <div class="count" id="count"></div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- ③ 中身が少し見える -->
+  <section class="shelf-wrap">
+    <h2>図書館の本棚</h2>
+    <p class="sub">短い物語が、1冊ずつ増えていきます。<br>読む・めくる・観る、好きな形でどうぞ。</p>
+
+    <div class="case">
+      <div class="row" id="row1"></div>
+      <div class="row" id="row2"></div>
+    </div>
+
+    <div class="limited-note">
+      <b>✦ ここでしか読めない<br>限定の物語もあります</b><br>
+      光っている本は、図書館の中だけで読める特別な1冊です。
+    </div>
+  </section>
+
+  <!-- ④ もう一度ボタン -->
+  <section class="final">
+    <p>今夜の1冊を、<br>見つけにきてください。</p>
+    <a class="btn" href="https://line.me/ti/g2/JLE5DC_IjliePPb9tKLrPhVyAReacddikiOvPw" data-goatcounter-click="library-enter-bottom">
+      図書館に入る
+      <small>LINEオープンチャットが開きます</small>
+    </a>
+    <p class="free"><span>✦</span> 参加は無料、ニックネームで大丈夫です <span>✦</span></p>
+  </section>
+
+  <footer>© Yuwa Entertainment</footer>
 </main>
+
 <script>
-  setTimeout(function(){ location.href = "https://line.me/ti/g2/JLE5DC_IjliePPb9tKLrPhVyAReacddikiOvPw"; }, 1200);
+  // 星空
+  (function(){
+    var sky=document.getElementById('sky');
+    for(var i=0;i<90;i++){
+      var s=document.createElement('div');s.className='star';
+      var z=Math.random()*2+0.6;
+      s.style.width=s.style.height=z+'px';
+      s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+      s.style.animationDelay=(Math.random()*3)+'s';
+      s.style.animationDuration=(2+Math.random()*3)+'s';
+      sky.appendChild(s);
+    }
+    for(var j=0;j<2;j++){
+      var sh=document.createElement('div');sh.className='shoot';
+      sh.style.top=(10+Math.random()*30)+'%';sh.style.left=(60+Math.random()*35)+'%';
+      sh.style.animationDelay=(j*4.5+1)+'s';sky.appendChild(sh);
+    }
+  })();
+
+  // クリスマス枠の雪
+  (function(){
+    var box=document.getElementById('xmas');
+    for(var i=0;i<14;i++){
+      var f=document.createElement('div');f.className='snow';f.textContent='❄';
+      f.style.left=Math.random()*100+'%';
+      f.style.animationDuration=(6+Math.random()*6)+'s';
+      f.style.animationDelay=(-Math.random()*10)+'s';
+      f.style.fontSize=(8+Math.random()*6)+'px';
+      box.appendChild(f);
+    }
+  })();
+
+  // カウントダウン（日本時間）
+  (function(){
+    var el=document.getElementById('count');
+    var now=new Date(Date.now()+9*3600*1000); // JST
+    var today=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate());
+    var eve=Date.UTC(2026,11,24);
+    var d=Math.round((eve-today)/86400000);
+    if(d>0){el.innerHTML='上映まで あと<b>'+d+'</b>日';}
+    else if(d===0){el.innerHTML='<b>今夜</b>上映です ✦';}
+    else{el.innerHTML='上映した物語は、図書館の中で読めます ✦';}
+  })();
+
+  // 本棚
+  (function(){
+    var colors=['#3b4a8a','#7a2e3f','#2f5d5a','#5b3a78','#8a5a2b','#274069','#6a2f55','#3f5f3a'];
+    var row1=['明日からの宅配便','あと、何回。','人生やり直し課、窓口3番','影が先に帰る会社','年賀状じまい、受理されませんでした','★限定','おまけの理由'];
+    var row2=['最後の日の手紙が来なかった朝','一日だけ、撮り直せる写真館','私の人生に、私がいなかった','夢を預かる質屋','レディーファースト','★限定','星が降る夜のピアニスト'];
+    function fill(id,list){
+      var r=document.getElementById(id);
+      list.forEach(function(t,i){
+        var b=document.createElement('div');b.className='book';
+        var h=140+Math.floor(Math.random()*28);
+        b.style.height=h+'px';
+        if(t==='★限定'){b.classList.add('limited');b.textContent='限定の一冊';}
+        else{b.textContent=t;b.style.background=colors[(i*3+(id==='row2'?1:0))%colors.length];}
+        if(i===list.length-1)b.classList.add('lean');
+        r.appendChild(b);
+      });
+    }
+    fill('row1',row1);fill('row2',row2);
+  })();
 </script>
+<script data-goatcounter="https://yuwa-entertainment.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
