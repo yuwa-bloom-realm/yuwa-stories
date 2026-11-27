@@ -111,23 +111,16 @@
 
   h2{font-family:var(--deco);font-weight:700;font-size:22px;letter-spacing:.16em;color:var(--gold);margin-bottom:8px;}
   .sub{font-size:14px;line-height:1.9;margin-bottom:18px;}
-  .case{padding:14px 12px 6px;border-radius:14px;
-    background:linear-gradient(180deg,#3b2414,#2a180c);
-    box-shadow:inset 0 0 0 3px #5a3a1f,inset 0 0 25px rgba(0,0,0,.6),0 10px 30px rgba(0,0,0,.45);}
-  .row{display:flex;align-items:flex-end;justify-content:center;gap:3px;min-height:175px;padding:0 4px;
-    border-bottom:10px solid #6b4423;box-shadow:0 6px 0 -2px #2a180c;margin-bottom:14px;}
-  .book{writing-mode:vertical-rl;text-orientation:upright;width:27px;padding:10px 0;border-radius:3px 3px 1px 1px;
-    font-size:10px;letter-spacing:.04em;line-height:27px;color:#fbf2dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    box-shadow:inset -3px 0 0 rgba(0,0,0,.25),inset 2px 0 0 rgba(255,255,255,.12);
-    border-top:3px solid rgba(243,213,138,.6);border-bottom:3px solid rgba(243,213,138,.6);}
-  .book.lean{transform:rotate(6deg);transform-origin:bottom left;margin-left:6px;}
-  .book.limited{background:linear-gradient(180deg,#f8e3a4,#c99a45) !important;color:#3a2606;font-weight:700;
-    animation:bookglow 2.4s ease-in-out infinite;}
-  @keyframes bookglow{0%,100%{box-shadow:0 0 8px rgba(243,213,138,.5)}50%{box-shadow:0 0 20px rgba(243,213,138,.95)}}
-  .limited-note{margin-top:16px;padding:14px 16px;border-radius:12px;border:1px dashed rgba(243,213,138,.6);
-    background:rgba(243,213,138,.07);font-size:14.5px;line-height:1.9;}
-  .limited-note b{font-family:var(--deco);color:var(--gold);}
-
+  .limited-note{position:relative;padding:24px 18px 22px;border-radius:14px;
+    border:1px solid rgba(243,213,138,.7);background:linear-gradient(160deg,rgba(243,213,138,.14),rgba(90,60,140,.18));
+    box-shadow:0 0 26px rgba(243,213,138,.2),inset 0 0 20px rgba(243,213,138,.08);}
+  .limited-note::before,.limited-note::after{content:"✦";position:absolute;color:var(--gold);font-size:14px;}
+  .limited-note::before{top:10px;left:12px;} .limited-note::after{bottom:10px;right:12px;}
+  .ln-label{display:inline-block;font-family:var(--deco);font-weight:700;font-size:12px;letter-spacing:.3em;
+    color:#2a1c05;background:linear-gradient(180deg,#fff1c2,#d4a84f);padding:4px 14px;border-radius:999px;margin-bottom:12px;}
+  .limited-note b{display:block;font-family:var(--deco);font-weight:700;font-size:20px;line-height:1.6;color:var(--gold);
+    text-shadow:0 0 12px rgba(243,213,138,.5);margin-bottom:10px;}
+  .limited-note p{font-size:14px;line-height:1.9;}
   .final{margin-top:44px;position:relative;}
   .final .msg{font-family:var(--deco);font-size:17px;line-height:1.9;margin-bottom:24px;}
   .final .free{margin-top:18px;font-size:13.5px;}
@@ -180,13 +173,10 @@
   <section>
     <h2>図書館の本棚</h2>
     <p class="sub">短い物語が、1冊ずつ増えていきます。<br>読む・めくる・観る、好きな形でどうぞ。</p>
-    <div class="case">
-      <div class="row" id="row1"></div>
-      <div class="row" id="row2"></div>
-    </div>
     <div class="limited-note">
-      <b>✦ ここでしか読めない<br>限定の物語もあります</b><br>
-      光っている本は、図書館の中だけで読める特別な1冊です。
+      <div class="ln-label">図書館限定</div>
+      <b>ここでしか読めない<br>限定の物語もあります</b>
+      <p>図書館の中でだけ読める、<br>特別な物語です。</p>
     </div>
   </section>
 
@@ -246,24 +236,6 @@
     else{el.innerHTML='上映した物語は、図書館の中で読めます ✦';}
   })();
 
-  // 本棚
-  (function(){
-    var colors=['#3b4a8a','#7a2e3f','#2f5d5a','#5b3a78','#8a5a2b','#274069','#6a2f55','#3f5f3a'];
-    var row1=['明日からの宅配便','あと、何回。','人生やり直し課、窓口3番','影が先に帰る会社','年賀状じまい、受理されませんでした','★限定','おまけの理由'];
-    var row2=['最後の日の手紙が来なかった朝','一日だけ、撮り直せる写真館','私の人生に、私がいなかった','夢を預かる質屋','レディーファースト','★限定','星が降る夜のピアニスト'];
-    function fill(id,list){
-      var r=document.getElementById(id);
-      list.forEach(function(t,i){
-        var b=document.createElement('div');b.className='book';
-        b.style.height=(140+Math.floor(Math.random()*28))+'px';
-        if(t==='★限定'){b.classList.add('limited');b.textContent='限定の一冊';}
-        else{b.textContent=t;b.style.background=colors[(i*3+(id==='row2'?1:0))%colors.length];}
-        if(i===list.length-1)b.classList.add('lean');
-        r.appendChild(b);
-      });
-    }
-    fill('row1',row1);fill('row2',row2);
-  })();
 </script>
 <script data-goatcounter="https://yuwa-entertainment.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
