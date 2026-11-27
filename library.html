@@ -8,7 +8,7 @@
 <meta property="og:title" content="ゆわの魔法図書館">
 <meta property="og:description" content="物語が読めるLINEオープンチャットです。12月24日、図書館限定で長編クリスマスファンタジー『聖夜の奇跡』を上映します。">
 <meta property="og:image" content="https://yuwa-bloom-realm.github.io/yuwa-stories/images/library-bg.jpg">
-<meta name="theme-color" content="#120f33">
+<meta name="theme-color" content="#070a29">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
@@ -23,6 +23,15 @@
   html,body{background:var(--navy);}
   body{color:var(--text);font-family:var(--mincho);text-align:center;overflow-x:hidden;
     background:linear-gradient(180deg,#1c1640 0%,#141034 40%,#0e0b28 100%);}
+
+  /* 上の案内 */
+  .topbar{max-width:520px;margin:0 auto;background:#070a29;padding:calc(10px + env(safe-area-inset-top)) 12px 4px;}
+  .top-pill{display:inline-block;text-decoration:none;font-family:var(--deco);font-weight:700;font-size:13px;letter-spacing:.04em;
+    color:#fff3d6;padding:7px 16px;border-radius:999px;background:linear-gradient(180deg,#b8304a,#8a1f33);
+    border:1px solid rgba(243,213,138,.7);box-shadow:0 0 14px rgba(243,213,138,.35);animation:pillglow 2.4s ease-in-out infinite;}
+  .tp-arrow{display:inline-block;font-size:10px;margin-left:4px;color:var(--gold);animation:tpbob 1.4s ease-in-out infinite;}
+  @keyframes tpbob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+  @keyframes pillglow{0%,100%{box-shadow:0 0 8px rgba(243,213,138,.3)}50%{box-shadow:0 0 18px rgba(243,213,138,.7)}}
 
   /* ===== ① 入口（ちゃぴぴの背景） ===== */
   .hero{
@@ -142,6 +151,11 @@
 </head>
 <body>
 
+<!-- 上の案内（Safariのバーに隠れない位置） -->
+<div class="topbar">
+  <a class="top-pill" href="#xmas">✦ 12月24日 図書館限定上映のお知らせ <span class="tp-arrow">▼</span></a>
+</div>
+
 <!-- ① 入口 -->
 <header class="hero" id="hero">
   <div class="hero-text">
@@ -166,7 +180,7 @@
 
 <main>
   <a class="scroll-cue" href="#xmas">
-    <span class="cue-text">✦ 12月24日 図書館限定上映のお知らせ ✦</span>
+    <span class="cue-text">✦ 図書館のこと、もう少し ✦</span>
     <span class="cue-arrow"></span>
   </a>
 
